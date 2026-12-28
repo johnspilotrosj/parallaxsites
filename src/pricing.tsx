@@ -1,11 +1,13 @@
+import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 import { ADDONS, TIERS, TOP } from './prices';
 import { boot, Page, Rise, Up, wait } from './base';
 
 const id = (n: string) => n.toLowerCase().replace(/ /g, '-');
-const PAY = [
+const PAY: [string, ReactNode][] = [
   ['When do I pay?', 'After you approve the finished site, right before it goes live. The mockup is free.'],
   ['Do I have to pay every month?', 'Not for the Website package. Without the plan you pay only for your domain, about $20 a year, and $20 to $50 when you want a change.'],
+  ['Do plans renew?', <>Yes. Monthly plans renew every month and the yearly plan every year, at the same price, until you cancel. Cancel anytime, free, through the <a href="#contact">contact form</a>. See <a href="/refunds/">refunds and cancellation</a>.</>],
   ['How do I pay?', 'By card, through Stripe’s secure checkout. We never see or store your card number.'],
 ];
 

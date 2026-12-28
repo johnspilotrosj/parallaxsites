@@ -11,7 +11,7 @@ const BIO = [
 const POINTS = [
   ['We answer', 'Call or text and you get one of us. Updates are usually done the same or next business day.'],
   ['We’re straight with you', 'If one page is all you need, we’ll say so.'],
-  ['You own it', 'No contract, ever. Your site and your domain stay in your name.'],
+  ['You own it', 'No long-term contract, ever. Your site and your domain stay in your name.'],
 ];
 
 function Person({ i }: { i: number }) {

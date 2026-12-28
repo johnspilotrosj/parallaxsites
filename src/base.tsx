@@ -21,6 +21,8 @@ const LINKS = [
   { label: 'About', href: `${HOME}about/` },
 ];
 
+const LEGAL = [['Terms', '/terms/'], ['Privacy', '/privacy/'], ['Refunds', '/refunds/'], ['Accessibility', '/accessibility/'], ['Copyright', '/copyright/']];
+
 export function boot(page: ReactNode) {
   createRoot(document.getElementById('root')!).render(<StrictMode><MotionConfig reducedMotion="user">{page}</MotionConfig></StrictMode>);
 }
@@ -64,7 +66,7 @@ export function Logo({ big = false, still = false }: { big?: boolean; still?: bo
 /* Opening: the first page someone lands on starts with the logo building itself full screen, then it
    flies up into the menu bar. Once per visit; never blocks a tap, and skipped for reduced motion. */
 const seen = () => { try { return !!sessionStorage.getItem('parallax-open'); } catch { return true; } };
-export const opening = !calm && !location.hash && !seen();
+export const opening = !calm && !location.hash && !LEGAL.some(([, h]) => location.pathname.startsWith(h.slice(0, -1))) && !seen();
 export const wait = opening ? 1900 : 0;
 function Opening() {
   const [on, setOn] = useState(opening);
@@ -174,6 +176,7 @@ function Contact() {
           <label>Anything we should know? (optional)<textarea name="message" rows={3} /></label>
           <button className="btn" type="submit" disabled={state === 'sending'}>Get my free mockup</button>
           <p role="status">{STATUS[state]}</p>
+          <p className="fine">By sending this, you agree to our <a href="/terms/">Terms</a>. Our <a href="/privacy/">Privacy Policy</a> says how we use your details.</p>
         </form>
       </Up>
     </section>
@@ -201,6 +204,7 @@ export function Page({ children }: { children: ReactNode }) {
       <footer>
         <Logo big />
         <div><p>Parallax Web Design, McCall, Idaho</p><nav aria-label="Footer">{LINKS.map((l) => <a key={l.href} href={l.href}>{l.label}</a>)}</nav></div>
+        <div className="legal-links"><p>© 2026 Parallax Web Design</p><nav aria-label="Legal">{LEGAL.map(([l, h]) => <a key={h} href={h}>{l}</a>)}</nav></div>
       </footer>
     </>
   );

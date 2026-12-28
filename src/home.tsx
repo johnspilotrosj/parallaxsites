@@ -33,7 +33,7 @@ function Tiles() {
       <Rise>Yours from day one</Rise>
       <div className="grid">
         <Up className="tile wide navy"><div className="art" ref={url}><span className="addr"><b className="typed">yourbusiness.com</b><i /></span></div><h3>Your name on the domain</h3><p>It’s registered to you, not us. If you ever leave, the site and the address go with you.</p></Up>
-        <Up className="tile coral" delay={0.08}><div className="art huge">0</div><h3>Contracts</h3><p>Stay because it’s working, or don’t.</p></Up>
+        <Up className="tile coral" delay={0.08}><div className="art huge">0</div><h3>Long-term contracts</h3><p>Stay because it’s working, or don’t.</p></Up>
         <Up className="tile white"><div className="art" ref={chat}><span className="say">We’re closed Monday.</span><span className="say mine">Done. It’s on the site.</span></div><h3>Changes without the hassle</h3><p>Tell us what’s new. Updates are usually done the same or next business day.</p></Up>
         <Up className="tile wide navy" delay={0.08}><div className="art" ref={phone}><span className="device"><i /><i /><i /></span></div><h3>Built for phones</h3><p>Most people will find you on one, so that’s where we start.</p></Up>
       </div>

@@ -6,7 +6,7 @@ const STEPS = [
   { t: 'We build it first', b: 'A working version of your site, made from your real hours, services and photos.', paid: '$0' },
   { t: 'You change anything', b: 'Colors, wording, photos, pages. We go back and forth until it feels like yours.', paid: '$0' },
   { t: 'You approve it, then pay', b: '$950, one time, and only after you’ve said the finished site is right.', paid: '$950' },
-  { t: 'It goes live', b: 'On your own domain, in your name, with no contract.', paid: '$950' },
+  { t: 'It goes live', b: 'On your own domain, in your name, with no long-term contract.', paid: '$950' },
 ];
 
 function Site({ step }: { step: number }) {
