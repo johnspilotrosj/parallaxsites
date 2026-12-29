@@ -7,7 +7,7 @@
    - Idaho Code 29-110: don't add a deadline for bringing a claim or a court outside Idaho. Both are void here. */
 import type { ReactNode } from 'react';
 
-export const UPDATED = 'December 28, 2026';
+export const UPDATED = 'December 29, 2026';
 export const ADDRESS = 'P.O. Box 876, McCall, ID 83638';
 type Part = [string, ReactNode];
 export type Doc = { path: string; nav: string; title: string; lead: string; parts: Part[] };
@@ -58,8 +58,8 @@ const terms: Part[] = [
   ['No promised results', <>
     <p>We build in the basics that search engines look for. We don’t promise a Google ranking, or any number of visits, calls, sales, followers or reviews, because nobody honestly can. Times we give for finishing work or making updates are what usually happens, not a guarantee.</p>
   </>],
-  ['Texts, ads, photos and video', <>
-    <p>If we set up missed-call texts, run ads, or post for you, we act on your instructions and for your business. You are responsible for having any permission the law requires before people are texted or filmed at your business, and for claims, offers and prices you approve. Tell us right away if someone asks not to be contacted.</p>
+  ['Ads, photos and video', <>
+    <p>If we run ads or post for you, we act on your instructions and for your business. You are responsible for having any permission the law requires before people are filmed at your business, and for claims, offers and prices you approve. Tell us right away if someone asks not to be contacted.</p>
     <p>Google Ads spend is charged to you by Google and is separate from our fee.</p>
   </>],
   ['Your site after it’s live', <>
@@ -172,8 +172,6 @@ const refunds: Part[] = [
   ['Add-ons', <>
     <ul>
       <li><strong>Site audit:</strong> refundable until we send it to you.</li>
-      <li><strong>Photo and video day:</strong> refundable if you cancel at least 48 hours ahead. If the weather is bad, or either of us is sick, we move the date at no charge.</li>
-      <li><strong>Branding refresh and extra reels:</strong> refundable until we start. After that, we refund the part we haven’t done.</li>
       <li><strong>Monthly add-ons:</strong> the same as monthly plans.</li>
     </ul>
   </>],

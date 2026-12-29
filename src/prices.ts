@@ -32,10 +32,5 @@ export const TOP = {
 
 export const ADDONS = [
   { name: 'Site audit', price: '$99', note: 'Credited toward a build if you buy one.' },
-  { name: 'Care for a site you already have', price: '$75 a month', note: 'Hosting, fixes and updates.' },
-  { name: 'Photo and video day', price: '$300', note: 'One time.' },
-  { name: 'Missed-call text-back', price: '$75 a month', note: "A text goes to the caller when you can't pick up." },
   { name: 'Google Ads management', price: '$250 a month', note: 'Plus your ad spend.' },
-  { name: 'Branding refresh', price: '$300', note: 'Logo, cards and signage design.' },
-  { name: 'Extra reels', price: '$100 each', note: '' },
 ];
