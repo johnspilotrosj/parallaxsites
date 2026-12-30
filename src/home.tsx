@@ -31,7 +31,7 @@ const Us = () => (
   <section className="us" id="us">
     <div><h2>Two people. No call center.</h2><p>One of us designs your site, builds it and picks up when you call.</p><a className="btn" href="/about/">More about us</a></div>
     {PEOPLE.map((p) => (
-      <figure key={p.name}><div className="duo"><img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" /></div>
+      <figure key={p.name}><div className="photo"><img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" /></div>
         <figcaption><b>{p.name}</b><a href={`tel:${p.tel}`}>{p.phone}</a></figcaption></figure>
     ))}
   </section>

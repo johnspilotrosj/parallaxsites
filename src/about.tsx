@@ -17,7 +17,7 @@ function Person({ i }: { i: number }) {
   const p = PEOPLE[i];
   return (
     <section className={i ? 'person flip' : 'person'}>
-      <div className="duo"><img src={p.photo} alt={p.name} width="480" height="600" /></div>
+      <div className="photo"><img src={p.photo} alt={p.name} width="480" height="600" /></div>
       <div><h2>{p.name}</h2>{BIO[i].map((t) => <p key={t}>{t}</p>)}<a className="btn" href={`tel:${p.tel}`}>Call or text {p.phone}</a></div>
     </section>
   );
