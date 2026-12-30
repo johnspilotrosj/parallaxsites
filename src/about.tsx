@@ -1,5 +1,4 @@
-import { motion } from 'motion/react';
-import { boot, Page, PEOPLE, Rise, Up, wait } from './base';
+import { Big, boot, Page, PEOPLE } from './base';
 
 const BIO = [
   ['John has spent years building websites and running digital marketing, so the design, the wording and how you show up on Google get handled together.',
@@ -18,17 +17,17 @@ function Person({ i }: { i: number }) {
   const p = PEOPLE[i];
   return (
     <section className={i ? 'person flip' : 'person'}>
-      <div className="shot"><img src={p.photo} alt={p.name} width="480" height="600" /></div>
-      <div><Rise>{p.name}</Rise><Up>{BIO[i].map((t) => <p key={t}>{t}</p>)}<a className="more" href={`tel:${p.tel}`}>Call or text {p.phone}</a></Up></div>
+      <div className="duo"><img src={p.photo} alt={p.name} width="480" height="600" /></div>
+      <div><h2>{p.name}</h2>{BIO[i].map((t) => <p key={t}>{t}</p>)}<a className="btn" href={`tel:${p.tel}`}>Call or text {p.phone}</a></div>
     </section>
   );
 }
 
 boot(
-  <Page>
-    <section className="top-band about"><Rise as="h1" delay={200 + wait}>The two of us</Rise><motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7 + wait / 1000, duration: 0.8 }}>Parallax is John Spilotros and Ethan Gardner, web designers in McCall, Idaho.</motion.p></section>
+  <Page tone="coral">
+    <section className="top-band"><Big lines={['Hi. We’re John', 'and Ethan.']} /><p>We’re the whole company: two web designers in McCall, Idaho.</p></section>
     <Person i={0} />
     <Person i={1} />
-    <section className="points">{POINTS.map(([h, b], i) => <Up key={h} delay={i * 0.08}><h2>{h}</h2><p>{b}</p></Up>)}</section>
+    <section className="points">{POINTS.map(([h, b]) => <div key={h}><h2>{h}.</h2><p>{b}</p></div>)}</section>
   </Page>,
 );

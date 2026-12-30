@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
-import { motion } from 'motion/react';
 import { ADDONS, TIERS, TOP } from './prices';
-import { boot, Page, Rise, Up, wait } from './base';
+import { Big, boot, Page } from './base';
+import { Browser, Site } from './Sites';
 
 const id = (n: string) => n.toLowerCase().replace(/ /g, '-');
 const PAY: [string, ReactNode][] = [
@@ -12,30 +12,29 @@ const PAY: [string, ReactNode][] = [
 ];
 
 boot(
-  <Page>
-    <section className="top-band">
-      <Rise as="h1" delay={200 + wait}>Pricing</Rise>
-      <motion.nav className="glance" aria-label="Packages" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 + wait / 1000, duration: 0.8 }}>
-        {TIERS.map((t) => <a key={t.name} href={`#${id(t.name)}`}><span>{t.name}</span><b>{t.price}</b></a>)}
-        <a href={`#${id(TOP.name)}`}><span>{TOP.name}</span><b>Inquire</b></a>
-      </motion.nav>
+  <Page tone="navy">
+    <section className="top-band price-top">
+      <div><Big lines={['$950 for', 'a website.']} /><p>One time, and only after you approve it. The monthly plan is optional.</p></div>
+      <div className="stack" aria-hidden="true">{(['plumber', 'cafe', 'salon'] as const).map((t) => <div key={t}><Browser url="yourbusiness.com"><Site trade={t} /></Browser></div>)}</div>
     </section>
-    <section className="plans">
+    <section className="plans" aria-label="Packages">
       {TIERS.map((t) => (
         <article className="plan" id={id(t.name)} key={t.name}>
-          <div><p>{t.who}</p><h2>{t.name}</h2><p className="amt">{t.price}</p><p>{t.per}</p></div>
-          <div>{t.lead && <h3>{t.lead}</h3>}<ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>{t.note && <p>{t.note}</p>}<a className="btn" href="#contact">{t.ask ? 'Get started' : 'Get my free mockup'}</a></div>
+          <h2>{t.name}</h2><p>{t.who}</p>
+          <p className="amt">{t.price}</p><p className="per">{t.per}</p>
+          {t.lead && <h3>{t.lead}</h3>}<ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>{t.note && <p className="note">{t.note}</p>}
+          <a className="btn" href="#contact">{t.ask ? 'Get started' : 'Get my free mockup'}</a>
         </article>
       ))}
       <article className="plan top" id={id(TOP.name)}>
-        <div><p>Your whole online presence, run for you</p><h2>{TOP.name}</h2><p className="amt">Inquire</p><p>priced for each business</p></div>
-        <div><h3>Everything in Website Plus, plus:</h3><ul>{TOP.items.map((i) => <li key={i}>{i}</li>)}</ul><a className="btn" href="#contact">Inquire</a></div>
+        <div><h2>{TOP.name}</h2><p>Your whole online presence, run for you. Priced for each business.</p><a className="btn" href="#contact">Inquire</a></div>
+        <div><h3>Everything in Website Plus, plus:</h3><ul>{TOP.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
       </article>
     </section>
     <section className="addons">
-      <div><Rise>Add-ons</Rise><p>Sold to anyone, with or without a package.</p></div>
-      <ul>{ADDONS.map((a, i) => <li key={a.name}><Up delay={(i % 2) * 0.06}><span>{a.name}{a.note && <small>{a.note}</small>}</span><b>{a.price}</b></Up></li>)}</ul>
+      <div><h2>Add-ons.</h2><p>Sold to anyone, with or without a package.</p></div>
+      {ADDONS.map((a) => <div className="addon" key={a.name}><b>{a.price}</b><h3>{a.name}</h3>{a.note && <p>{a.note}</p>}</div>)}
     </section>
-    <section className="pay"><Rise>How paying works</Rise><dl>{PAY.map(([q, a]) => <Up key={q}><dt>{q}</dt><dd>{a}</dd></Up>)}</dl></section>
+    <section className="pay"><h2>How paying works.</h2><dl>{PAY.map(([q, a]) => <div key={q}><dt>{q}</dt><dd>{a}</dd></div>)}</dl></section>
   </Page>,
 );

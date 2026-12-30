@@ -6,8 +6,8 @@ const doc = DOCS.find((d) => location.pathname.startsWith(d.path.slice(0, -1))) 
 const id = (t: string) => t.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-');
 
 boot(
-  <Page>
-    <section className="top-band legal-top"><h1>{doc.title}</h1><p>{doc.lead}</p></section>
+  <Page tone="navy">
+    <section className="top-band legal-top"><h1 className="big">{doc.title}</h1><p>{doc.lead}</p></section>
     <div className="legal">
       <nav aria-label="On this page"><h2>On this page</h2><ol>{doc.parts.map(([t]) => <li key={t}><a href={`#${id(t)}`}>{t}</a></li>)}</ol></nav>
       <article>
