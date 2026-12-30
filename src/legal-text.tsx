@@ -7,7 +7,7 @@
    - Idaho Code 29-110: don't add a deadline for bringing a claim or a court outside Idaho. Both are void here. */
 import type { ReactNode } from 'react';
 
-export const UPDATED = 'December 29, 2026';
+export const UPDATED = 'December 30, 2026';
 export const ADDRESS = 'P.O. Box 876, McCall, ID 83638';
 type Part = [string, ReactNode];
 export type Doc = { path: string; nav: string; title: string; lead: string; parts: Part[] };
@@ -104,7 +104,7 @@ const privacy: Part[] = [
     <p>If you’d rather not hear from us, or want a mockup of your business taken down, tell us and we’ll do it.</p>
   </>],
   ['Cookies and tracking', <>
-    <p>This site sets no cookies, shows no ads and runs no analytics or tracking scripts. It keeps one small note in your browser, so the opening animation plays only once per visit. The note says nothing about you, is never sent to us, and disappears when you close the tab.</p>
+    <p>This site sets no cookies, shows no ads and runs no analytics or tracking scripts. It stores nothing in your browser. A business name typed into the example on the home page stays on the page, and reaches us only if you send the contact form.</p>
     <p>We don’t follow you across other websites, and we don’t let others do it here. So the site works the same if your browser sends a “Do Not Track” or Global Privacy Control signal.</p>
     <p>Our host, GitHub Pages, records visitors’ IP addresses for security, as web hosts normally do. Google tells us which searches led people here, as totals and not as names.</p>
   </>],

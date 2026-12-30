@@ -1,0 +1,35 @@
+/* The example sites and the frames they sit in. Everything inside a frame is sized in cqw, so a mockup is the
+   same picture at any width. */
+.browser { border-radius: 14px; overflow: hidden; background: var(--deep); box-shadow: 0 40px 80px -30px #0d1730b3, 0 12px 30px -12px #0d173080; }
+.b-bar { display: grid; grid-template-columns: 11px 11px 11px 1fr auto; align-items: center; gap: 7px; height: 42px; padding: 0 14px; } .b-bar > i { width: 11px; height: 11px; border-radius: 50%; background: #f4ede040; }
+.b-bar b { color: var(--cream); font-size: 15px; font-weight: 600; line-height: 1; padding-left: 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-bar em { font-style: normal; font-weight: 700; font-size: 14px; line-height: 26px; padding: 0 10px; border-radius: 6px; background: var(--coral); color: var(--navy); animation: pop .4s cubic-bezier(.2,1.4,.4,1); }
+.b-view, .phone > div { isolation: isolate; } .b-view { container-type: inline-size; aspect-ratio: 16 / 9.6; position: relative; overflow: hidden; }
+.phone { border-radius: 13% / 6.4%; background: var(--deep); padding: 3.2%; box-shadow: 0 40px 70px -24px #0d1730cc, 0 10px 24px -8px #0d173099; } .phone > div { container-type: inline-size; aspect-ratio: 9 / 18.6; border-radius: 11% / 5.4%; overflow: hidden; position: relative; }
+
+.ex { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); transition: background .6s, color .6s; font-size: 2.3cqw; line-height: 1.3; }
+.ex-art { position: absolute; inset: 0; animation: art-in .8s cubic-bezier(.16,1,.3,1) backwards; } .ex-art svg { width: 100%; height: 100%; max-width: none; } .ex-art > i { position: absolute; }
+.ex-nav { position: absolute; z-index: 2; top: 3.2cqw; right: 4cqw; left: 4cqw; display: flex; gap: 3cqw; font-weight: 600; font-size: 1.9cqw; }
+.ex-body { position: absolute; z-index: 1; left: 4cqw; right: 4cqw; bottom: 4cqw; display: flex; flex-direction: column; align-items: flex-start; animation: body-in .6s cubic-bezier(.16,1,.3,1) backwards; }
+.ex-body strong { font-size: var(--fit); font-weight: 400; line-height: .98; } .ex-body strong span { display: block; white-space: nowrap; }
+.ex-body p { margin-top: 1.8cqw; } .ex-body em { font-style: normal; font-weight: 700; margin-top: 2.4cqw; padding: 1.4cqw 2.8cqw; background: var(--btn); color: var(--on); border-radius: var(--round, 0); transition: background .6s, color .6s; }
+.ex-bars { display: grid; gap: 1.8cqw; } .ex-bars i { width: 7.5cqw; height: 1.1cqw; background: currentColor; border-radius: 1cqw; }
+.ex[data-phone] { font-size: 6cqw; } [data-phone] .ex-nav { top: 7cqw; left: 7cqw; right: 7cqw; font-size: 5cqw; } [data-phone] .ex-body { left: 7cqw; right: 7cqw; bottom: 9cqw; } [data-phone] .ex-body p { margin-top: 4cqw; } [data-phone] .ex-body em { margin-top: 6cqw; padding: 3.6cqw 0; width: 100%; text-align: center; }
+
+.ex-cafe { --bg: #17452f; --fg: #ffe39a; --btn: #ffe39a; --on: #17452f; --round: 99px; } .ex-cafe strong { font-family: "Young Serif", serif; letter-spacing: -.02em; }
+.ex-cafe[data-alt] { --bg: #f7c548; --fg: #3b1d0d; --btn: #3b1d0d; --on: #f7c548; }
+.a-cup { width: 54cqw; right: -9cqw; top: 1cqw; } .a-bun { width: 21cqw; right: 33cqw; top: 3cqw; } [data-phone] .a-cup { width: 104cqw; right: -30cqw; top: 2cqw; } [data-phone] .a-bun { width: 40cqw; right: 58cqw; top: 66cqw; }
+
+.ex-plumber { --bg: #1b3fe0; --fg: #fff; --btn: #ffc800; --on: #0b1f7a; --round: 1cqw; } .ex-plumber strong { font-weight: 900; font-stretch: 120%; text-transform: uppercase; letter-spacing: -.045em; line-height: .9; }
+.ex-plumber[data-alt] { --bg: #c8321f; --btn: #ffc800; --on: #0b1f7a; }
+.ex-plumber .ex-art { bottom: auto; height: 32cqw; top: 6cqw; } [data-phone].ex-plumber .ex-art { height: 74cqw; top: 22cqw; } .ex-plumber .ex-nav { top: 2.4cqw; }
+
+.ex-rafting { --bg: #d6efe8; --fg: #12403f; --btn: #e2471d; --on: #fff; --round: .8cqw; } .ex-rafting strong { font-family: "Bowlby One", sans-serif; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; }
+.ex-rafting[data-alt] { --bg: #ffc9a3; } .ex-rafting .ex-body { bottom: auto; top: 8.5cqw; } [data-phone].ex-rafting .ex-body { top: 22cqw; bottom: auto; } .ex-rafting p { font-weight: 700; } .ex-rafting .ex-art { top: 15cqw; } [data-phone].ex-rafting .ex-art { top: 40%; }
+
+.ex-salon { --bg: #f9d9d9; --fg: #5a1230; --btn: #5a1230; --on: #f9d9d9; } .ex-salon strong { font-family: "Bodoni Moda Variable", serif; font-style: italic; font-weight: 500; letter-spacing: -.03em; line-height: .92; }
+.ex-salon[data-alt] { --bg: #cfe0d2; } .ex-salon .ex-art { left: 52%; } [data-phone].ex-salon .ex-art { left: 0; bottom: 44%; }
+
+@keyframes art-in { from { transform: translateX(9%); opacity: 0; } } @keyframes body-in { from { transform: translateY(6%); opacity: 0; } } @keyframes pop { from { transform: scale(.4); opacity: 0; } }
+@keyframes drip { 0%, 30% { transform: translateY(-34px) scale(.3); opacity: 0; } 55% { transform: none; opacity: 1; } 100% { transform: translateY(150px); opacity: 0; } } .drip { transform-box: fill-box; transform-origin: 50% 0; animation: drip 2.6s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) { .ex-art, .ex-body, .b-bar em, .drip { animation: none; } }

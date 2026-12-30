@@ -1,61 +1,41 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { createTimeline } from 'animejs';
-import { boot, calm, Page, PEOPLE, Rise, Up } from './base';
-import Hero from './Hero';
-import BuildScene from './BuildScene';
+import { boot, Page, PEOPLE } from './base';
+import Hero, { type Pick } from './Hero';
+import How from './How';
+import { domain, Phone, Site } from './Sites';
 
-/** Plays a small anime.js timeline once, when the tile comes on screen. */
-function usePlay(build: (el: HTMLElement) => ReturnType<typeof createTimeline>) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (calm) return;
-    const el = ref.current!;
-    const tl = build(el);
-    tl.pause();
-    const watch = new IntersectionObserver(([e]) => (e.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.4 });
-    watch.observe(el);
-    return () => { watch.disconnect(); tl.revert(); };
-  }, []);
-  return ref;
-}
-
-function Tiles() {
-  const chat = usePlay((el) => createTimeline({ defaults: { duration: 600, ease: 'outExpo' } })
-    .add(el.querySelectorAll('.say')[0], { opacity: [0, 1], scale: [0.95, 1] })
-    .add(el.querySelectorAll('.say')[1], { opacity: [0, 1], scale: [0.95, 1] }, 1400));
-  const phone = usePlay((el) => createTimeline({ defaults: { duration: 1300, ease: 'inOutQuart' } })
-    .add(el.querySelector('.device')!, { width: ['78%', '26%'] }));
-  const url = usePlay((el) => createTimeline({})
-    .add(el.querySelector('.typed')!, { width: ['0ch', '16ch'], duration: 1700, ease: 'steps(16)' }));
+/* Four full-width sheets. Each one sticks, and the next slides over it: the logo, at the size of the page. */
+function Sheets({ pick }: { pick: Pick }) {
+  const url = domain(pick.name);
   return (
-    <section className="tiles" id="yours">
-      <Rise>Yours from day one</Rise>
-      <div className="grid">
-        <Up className="tile wide navy"><div className="art" ref={url}><span className="addr"><b className="typed">yourbusiness.com</b><i /></span></div><h3>Your name on the domain</h3><p>It’s registered to you, not us. If you ever leave, the site and the address go with you.</p></Up>
-        <Up className="tile coral" delay={0.08}><div className="art huge">0</div><h3>Long-term contracts</h3><p>Stay because it’s working, or don’t.</p></Up>
-        <Up className="tile white"><div className="art" ref={chat}><span className="say">We’re closed Monday.</span><span className="say mine">Done. It’s on the site.</span></div><h3>Changes without the hassle</h3><p>Tell us what’s new. Updates are usually done the same or next business day.</p></Up>
-        <Up className="tile wide navy" delay={0.08}><div className="art" ref={phone}><span className="device"><i /><i /><i /></span></div><h3>Built for phones</h3><p>Most people will find you on one, so that’s where we start.</p></Up>
-      </div>
-    </section>
+    <div className="sheets" id="yours">
+      <section className="sheet s-cream">
+        <p className="url" style={{ fontSize: `min(${(200 / url.length).toFixed(2)}cqw, 16cqw)` }} aria-hidden="true">{url}</p>
+        <div><h2>Your domain. Your name on it.</h2><p>It’s registered to you, not us. If you ever leave, the site and the address go with you.</p></div>
+      </section>
+      <section className="sheet s-coral"><h2 className="shout">No <span>long-term</span> contract.</h2><p>Stay because it’s working, or don’t.</p></section>
+      <section className="sheet s-white">
+        <div className="chat" aria-hidden="true"><span>We’re closed Monday.</span><span>Done. It’s on the site.</span></div>
+        <div><h2>Something changed? Just tell us.</h2><p>Updates are usually done the same or next business day.</p></div>
+      </section>
+      <section className="sheet s-navy">
+        <div><h2>Phones come first.</h2><p>Most people will find you on one, so that’s where we start.</p></div>
+        <div className="phones" aria-hidden="true">{(['plumber', 'cafe', 'rafting'] as const).map((t) => <Phone key={t}><Site trade={t} name={pick.name} phone /></Phone>)}</div>
+      </section>
+    </div>
   );
 }
 
-function Us() {
-  return (
-    <section className="us" id="us">
-      <div className="us-head"><Rise>Two people, no call center</Rise><Up><p>One of us designs your site, builds it and picks up when you call.</p><a className="more" href="/about/">More about us</a></Up></div>
-      <div className="faces">
-        {PEOPLE.map((p, i) => (
-          <Up key={p.name} delay={i * 0.1} className="face">
-            <img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" />
-            <div><h3>{p.name}</h3><a href={`tel:${p.tel}`}>{p.phone}</a></div>
-          </Up>
-        ))}
-      </div>
-    </section>
-  );
-}
+const Us = () => (
+  <section className="us" id="us">
+    <div><h2>Two people. No call center.</h2><p>One of us designs your site, builds it and picks up when you call.</p><a className="btn" href="/about/">More about us</a></div>
+    {PEOPLE.map((p) => (
+      <figure key={p.name}><div className="duo"><img src={p.photo} alt={p.name} width="480" height="600" loading="lazy" /></div>
+        <figcaption><b>{p.name}</b><a href={`tel:${p.tel}`}>{p.phone}</a></figcaption></figure>
+    ))}
+  </section>
+);
 
 const FAQ = [
   ['Do I pay anything up front?', 'No. The mockup is free, and nothing is due until you’ve approved the finished site.'],
@@ -68,12 +48,12 @@ function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <section className="faq" id="questions">
-      <Rise>Good questions</Rise>
+      <h2>Good questions.</h2>
       <div>
         {FAQ.map(([q, a], i) => (
-          <div className="qa" key={q}>
+          <div className="qa" key={q} data-open={open === i || undefined}>
             <h3><button aria-expanded={open === i} aria-controls={`a${i}`} onClick={() => setOpen(open === i ? -1 : i)}>{q}<motion.span aria-hidden="true" animate={{ rotate: open === i ? 45 : 0 }}>+</motion.span></button></h3>
-            <AnimatePresence initial={false}>{open === i && <motion.div id={`a${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}><p>{a}</p></motion.div>}</AnimatePresence>
+            <AnimatePresence initial={false}>{open === i && <motion.div id={`a${i}`} initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}><p>{a}</p></motion.div>}</AnimatePresence>
           </div>
         ))}
       </div>
@@ -81,4 +61,8 @@ function Faq() {
   );
 }
 
-boot(<Page><Hero /><Tiles /><BuildScene /><Us /><Faq /></Page>);
+function Home() {
+  const [pick, set] = useState<Pick>({ name: '', trade: 'cafe' });
+  return <Page tone="coral" business={pick.name}><Hero pick={pick} set={set} /><How pick={pick} /><Sheets pick={pick} /><Us /><Faq /></Page>;
+}
+boot(<Home />);

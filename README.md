@@ -2,8 +2,10 @@
 
 The site at https://parallaxsites.com. Home, `/pricing/`, `/about/`, and five legal pages: `/terms/`, `/privacy/`, `/refunds/`, `/accessibility/`, `/copyright/`.
 
-- `src/base.tsx`: names, phones, menu, logo, contact form, footer
-- `src/home.tsx`, `src/Hero.tsx`, `src/BuildScene.tsx`: home page
+- `src/base.tsx`: names, phones, menu, logo, big headline, contact form, footer
+- `src/home.tsx`, `src/Hero.tsx`, `src/How.tsx`: home page
+- `src/Sites.tsx`, `src/sites.css`: the example sites (café, plumber, river guide, salon) that take the name a visitor types
+- `src/Ridges.tsx`: the mountains above the footer
 - `src/prices.ts`: every price
 - `src/about.tsx`: bios
 - `src/legal-text.tsx`: the words of the legal pages, with the rules for changing them at the top
