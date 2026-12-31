@@ -1,6 +1,6 @@
 # Parallax Web Design
 
-The site at https://parallaxsites.com. Home, `/pricing/`, `/about/`, and five legal pages: `/terms/`, `/privacy/`, `/refunds/`, `/accessibility/`, `/copyright/`.
+The site at https://parallaxsites.com. Home, `/pricing/`, `/about/`, `/pay/` (and `/pay/thanks/`), and five legal pages: `/terms/`, `/privacy/`, `/refunds/`, `/accessibility/`, `/copyright/`.
 
 - `src/base.tsx`: names, phones, menu, logo, big headline, contact form, footer
 - `src/home.tsx`, `src/Hero.tsx`, `src/How.tsx`: home page
@@ -8,6 +8,7 @@ The site at https://parallaxsites.com. Home, `/pricing/`, `/about/`, and five le
 - `src/Ridges.tsx`: the mountains above the footer
 - `src/prices.ts`: every price
 - `src/about.tsx`: bios
+- `src/pay.ts`, `src/pay.tsx`, `src/thanks.tsx`: the pay page, its Stripe payment links, and the page Stripe sends people to after they pay. `npm test` checks the links and that the prices match `src/prices.ts`
 - `src/legal-text.tsx`: the words of the legal pages, with the rules for changing them at the top
 - `src/parallax.css`: colors and layout
 
